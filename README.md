@@ -195,9 +195,11 @@ s.split(',')         # Split on comma
 s.strip()            # Remove leading/trailing whitespace
 s.lower()            # Convert to lowercase
 s.upper()            # Convert to uppercase
-s.isalnum()          # Check if alphanumeric
-s.isalpha()          # Check if alphabetic
-s.isdigit()          # Check if all digits
+
+s.isalnum()          # Check if alphanumeric (letters OR numbers). No spaces/symbols.
+s.isalpha()          # Check if alphabetic (letters ONLY)
+s.isdigit()          # Check if all digits (numbers ONLY). No decimals/negatives.
+
 s.find('sub')        # Index of substring (-1 if not found)
 s.count('sub')       # Count occurrences
 s.replace('old', 'new')  # Replace all occurrences
