@@ -125,6 +125,16 @@ heapq.heapify(nums)          # Convert to heap in-place: O(n)
 heapq.heappush(nums, 2)      # Add element: O(log n)
 smallest = heapq.heappop(nums)  # Remove smallest: O(log n)
 
+# Heapify with Tuples 
+# Format: (priority_key, value) -> usually (frequency, element)
+tup_list = [(3, 1), (2, 2)]
+heapq.heapify(tup_list)         # Sorts by index 0 first, then index 1 to break ties: O(n)
+
+# Add a tuple
+heapq.heappush(tup_list, (3, 0)) # O(log n)
+
+# Remove the tuple with the smallest priority_key
+smallest_tup = heapq.heappop(tup_list)  # O(log n) -> returns (2, 2)
 # MaxHeap Trick: Multiply by -1
 nums = [-x for x in nums]    # Convert to maxheap: O(n)
 heapq.heapify(nums)          # O(n)
