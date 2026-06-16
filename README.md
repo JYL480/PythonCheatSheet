@@ -202,6 +202,11 @@ s.find('sub')        # Index of substring (-1 if not found)
 s.count('sub')       # Count occurrences
 s.replace('old', 'new')  # Replace all occurrences
 
+Adding to empty string
+s = ""
+s += "a"
+print(s)  # Output: "a"
+
 # ASCII Conversion
 ord('a')             # Char to ASCII (97)
 chr(97)              # ASCII to char ('a')
