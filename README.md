@@ -77,6 +77,7 @@ d.update({key: value})  # Batch update
 from collections import defaultdict
 d = defaultdict(list)     # Auto-initialize missing keys
 d = defaultdict(int)      # Useful for counting
+d = defaultdict(set)      # For unique elements. To have set inside
 ```
 
 ## Counter
