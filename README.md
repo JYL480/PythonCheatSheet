@@ -10,6 +10,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
 - [Basics](#basics)
 - [Data Structures](#data-structures)
   - [Lists](#lists)
+  - [Stack](#stack)
   - [Dictionary](#dictionary)
   - [Counter](#counter)
   - [Deque](#deque)
@@ -55,6 +56,30 @@ nums[-1]    # Last item
 nums[::-1]  # Reverse list
 nums[1:]    # Everything after index 1
 nums[:3]    # First three elements
+```
+
+## Stack
+Basically List with pop and append LOL
+```python
+stack = []
+
+# Stack Operations (LIFO: Last In, First Out)
+stack.append(10)   # Push 10 onto stack
+stack.append(20)   # Push 20 onto stack
+stack.append(30)   # Push 30 onto stack
+
+stack.pop()        # Remove & return top item (30)
+stack[-1]          # Peek at top item without removing it
+len(stack)         # Get number of items in stack
+not stack          # True if stack is empty
+
+# Example
+stack = []
+stack.append(1)    # [1]
+stack.append(2)    # [1, 2]
+stack.append(3)    # [1, 2, 3]
+
+top = stack.pop()  # top = 3, stack = [1, 2]
 ```
 
 ## Dictionary
