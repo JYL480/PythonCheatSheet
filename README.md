@@ -80,6 +80,16 @@ stack.append(2)    # [1, 2]
 stack.append(3)    # [1, 2, 3]
 
 top = stack.pop()  # top = 3, stack = [1, 2]
+
+# Usual Pseudo Code
+stack = []
+
+for x in data:
+    if condition":
+        stack.pop()
+    else:
+        stack.append(x)
+
 ```
 
 ## Dictionary
