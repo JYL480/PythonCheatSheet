@@ -280,6 +280,21 @@ set([1,2,2])         # List to set
 abs(-5)              # Absolute value
 pow(2, 3)            # Power
 round(3.14159, 2)    # Round to decimals
+
+# =========================
+# Infinity Values
+# =========================
+
+float('inf')     # Positive infinity
+float('-inf')    # Negative infinity
+
+# Examples
+float('inf') > 10**9      # True
+float('-inf') < -10**9    # True
+
+# Common usage
+min_val = float('inf')    # Start with very large value
+max_val = float('-inf')   # Start with very small value
 ```
 
 # Advanced Topics
