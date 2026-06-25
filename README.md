@@ -371,6 +371,44 @@ y = 2
 print(x // y)        # -2 (floor division)
 print(int(x/y))      # -1 (preferred for negative numbers)
 print(x % y)         # 1 (Python's modulo with negative numbers)
+
+# =========================
+# Floor vs Truncation (towards 0)
+# =========================
+
+a = -10
+b = 3
+
+a / b     # -3.3333... (true division)
+
+a // b    # -4   (FLOOR division → rounds DOWN to -inf)
+# floor means: always goes to the smaller number
+
+# =========================
+# Truncation (towards 0)
+# =========================
+
+# Python does NOT have a direct operator for truncation,
+# but you can achieve it like this:
+
+int(a / b)   # -3  (TRUNCATES toward 0)
+
+# =========================
+# Key Difference (VERY IMPORTANT)
+# =========================
+
+-10 // 3      # -4   (floor)
+int(-10 / 3)  # -3   (truncate toward 0)
+
+10 // 3       # 3
+int(10 / 3)   # 3
+
+# =========================
+# Summary
+# =========================
+# //   → floor division (towards -infinity)
+# int() → truncation (towards 0) or just remove decimal places
+
 ```
 
 # Best Practices
