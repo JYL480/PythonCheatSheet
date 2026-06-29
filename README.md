@@ -287,7 +287,7 @@ nums.sort()                    # O(n)
 # sorted() -> Returns a new sorted list, original unchanged
 ```
 
-## Dict Sorting
+## DictSorting
 
 ```python
 d = {"c": 3, "a": 1, "b": 2}
