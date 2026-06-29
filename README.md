@@ -18,7 +18,8 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
   - [Sets](#sets)
   - [Tuples](#tuples)
   - [Strings](#strings)
-  - [Sorted](#sorting)
+  - [List Sorting](#sorting)
+  - [Dict Sorting](#dictsorting)
 - [Built-in Functions](#built-in-functions)
 - [Advanced Topics](#advanced-topics)
 - [Best Practices](#best-practices)
@@ -286,7 +287,37 @@ nums.sort()                    # O(n)
 # sorted() -> Returns a new sorted list, original unchanged
 ```
 
+## Dict Sorting
 
+```python
+d = {"c": 3, "a": 1, "b": 2}
+
+# Sort by keys
+dict(sorted(d.items()))                       # Ascending
+dict(sorted(d.items(), reverse=True))         # Descending
+
+# Sort by values
+dict(sorted(d.items(), key=lambda x: x[1]))                     # Ascending
+dict(sorted(d.items(), key=lambda x: x[1], reverse=True))       # Descending
+
+# Get sorted keys / values
+sorted(d)                  # Sorted keys
+sorted(d.keys())           # Sorted keys
+sorted(d.values())         # Sorted values
+
+# Max / Min by value
+max(d, key=d.get)          # Key with largest value
+min(d, key=d.get)          # Key with smallest value
+
+# Time Complexity
+sorted(d.items())          # O(n log n)
+max(d, key=d.get)          # O(n)
+min(d, key=d.get)          # O(n)
+
+# Notes
+# sorted() returns a list.
+# Wrap with dict(...) to create a sorted dictionary.
+```
 # Built-in Functions
 
 ```python
