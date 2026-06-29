@@ -314,9 +314,15 @@ sorted(d.items())          # O(n log n)
 max(d, key=d.get)          # O(n)
 min(d, key=d.get)          # O(n)
 
+# If you want to have a sorted dict
+wrap in dict which is as above.
+sorted(d.items()) # Returns List
+dict(sorted(d.items()) # Returns Dict
+
 # Notes
 # sorted() returns a list.
 # Wrap with dict(...) to create a sorted dictionary.
+# YOU WILL RETURN A LIST WHEN USING SORTED()
 ```
 # Built-in Functions
 
