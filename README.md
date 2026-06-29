@@ -18,6 +18,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
   - [Sets](#sets)
   - [Tuples](#tuples)
   - [Strings](#strings)
+  - [Sorted](#sorting)
 - [Built-in Functions](#built-in-functions)
 - [Advanced Topics](#advanced-topics)
 - [Best Practices](#best-practices)
@@ -252,6 +253,39 @@ chr(97)              # ASCII to char ('a')
 # Join Lists
 ''.join(['a','b'])   # Concatenate list elements
 ```
+
+## Sorting
+
+```python
+nums = [3, 1, 4, 2]
+
+# In-place sorting
+nums.sort()                    # Ascending
+nums.sort(reverse=True)        # Descending
+
+# Return a new sorted list
+sorted(nums)                   # Ascending
+sorted(nums, reverse=True)     # Descending
+
+# Custom sorting
+words = ["apple", "kiwi", "banana"]
+
+words.sort(key=len)            # Sort by length
+words.sort(key=str.lower)      # Case-insensitive sort
+words.sort(key=lambda x: x[-1])# Sort by last character
+
+# Time Complexity (TimSort)
+nums.sort()                    # O(n log n) average & worst
+sorted(nums)                   # O(n log n) average & worst
+
+# Best case (already/nearly sorted)
+nums.sort()                    # O(n)
+
+# Notes
+# sort()   -> Modifies the original list, returns None
+# sorted() -> Returns a new sorted list, original unchanged
+```
+
 
 # Built-in Functions
 
