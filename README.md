@@ -275,6 +275,59 @@ chr(97)              # ASCII to char ('a')
 
 # Join Lists
 ''.join(['a','b'])   # Concatenate list elements
+
+
+# Python ord() Cheat Sheet
+# ord() returns the Unicode code point (integer) of a single character
+
+# Basic Usage
+ord('A')   # 65
+ord('a')   # 97
+ord('0')   # 48
+ord('$')   # 36
+ord('🙂')  # 128578 (Unicode emoji support)
+
+# Concept
+# Character -> ASCII/Unicode integer
+# Inverse of chr()
+
+# Common Patterns
+
+# Convert character to numeric value
+c = 'B'
+value = ord(c)   # 66
+
+# Useful in loops
+for ch in "ABC":
+    print(ch, ord(ch))
+# A 65
+# B 66
+# C 67
+
+# Shifting characters (Caesar cipher style)
+ord('A') + 1     # 66 -> next character code
+chr(ord('A') + 1)  # 'B'
+
+# Normalize letters (e.g., alphabetical index)
+ord('A') - ord('A')   # 0
+ord('C') - ord('A')   # 2
+
+# Case conversion logic (conceptual)
+ord('a') - 32  # -> uppercase equivalent in ASCII (theoretical)
+chr(ord('a') - 32)  # 'A'
+
+# Validation checks
+ord('A') < ord('Z')  # True (within uppercase range)
+ord('a') < ord('z')  # True (within lowercase range)
+
+# Combined with chr()
+chr(65)   # 'A'
+ord('A')  # 65
+
+# Error case
+# ord() only accepts a single character string
+# ord('AB') -> TypeError
+# ord('')   -> TypeError
 ```
 
 ## Sorting
