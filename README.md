@@ -115,6 +115,28 @@ from collections import defaultdict
 d = defaultdict(list)     # Auto-initialize missing keys
 d = defaultdict(int)      # Useful for counting
 d = defaultdict(set)      # For unique elements. To have set inside
+
+
+# For deletion in dict!
+# --------------------------
+# Removing
+# --------------------------
+
+# --- del ---
+del d['a']  
+# Removes key only
+# ❌ Raises KeyError if key doesn't exist
+# ✔ Use when you are sure key exists and don't need value
+
+# --- pop ---
+value = d.pop('b')  
+# Removes key AND returns value
+# ❌ Raises KeyError if missing (unless default given)
+
+value = d.pop('x', None)  
+# Safe removal (returns None if key missing)
+# ✔ Use when key might not exist or you need value
+
 ```
 
 ## Counter
