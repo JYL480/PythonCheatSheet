@@ -24,6 +24,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
 - [Advanced Topics](#advanced-topics)
 - [Best Practices](#best-practices)
 - [Tips & Gotchas](#tips--gotchas)
+- [LC Patterns](#LC-Patterns)
 
 # Basics
 
@@ -647,4 +648,43 @@ def good(lst=None):  # Do this instead
 ```
 
 ---
-Made with ❤️ for fellow leetcoders.
+
+# LC Patterns
+
+## Sliding Window
+
+```python
+left = 0
+
+for r, value in enumerate(nums):
+    # Expand window
+    ...
+
+    while window_invalid: # Will be in this while loop until we meet the correct conditions
+        # Shrink window
+        left += 1
+
+    # Update answer
+    ans = ...
+```
+
+## 2 Pointers
+
+### Converging
+```python
+
+left = 0
+right = len(nums) - 1
+
+# You then have to find what are/is the condition to move l or r pointers
+
+while left < right:
+    if condition:
+        left += 1
+    else:
+        right -= 1
+```
+
+## Stack
+
+
