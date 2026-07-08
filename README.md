@@ -164,6 +164,7 @@ Time Complexities:
 ```python
 from collections import deque
 
+# Can act as both Stack and Queue with LIFO and FIFO. It can pop, add to both front and end of the thingy!!! (THE USE)
 # Perfect for BFS - O(1) operations on both ends
 d = deque()
 d.append(1)          # Add right
