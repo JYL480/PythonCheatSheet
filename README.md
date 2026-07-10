@@ -693,41 +693,82 @@ while left < right:
 ## Stack
 
 
+# Binary Search
 
-## Binary Search 
-### Every comparison will reduce the search space by approx half
-### Time complexity = logn why?
-We want to find out how many times I can divide the search space or N by 2. 
-You can see it like this:
+## Key Idea
 
-\[
+Every comparison in **binary search** reduces the search space by approximately **half**.
+
+Example:
+
+```
+N → N/2 → N/4 → N/8 → ...
+```
+
+This is why the time complexity is:
+
+[
+O(\log n)
+]
+
+---
+
+## Why is the Time Complexity (O(\log n))?
+
+We want to find out:
+
+> How many times can we divide the search space **N** by 2 until we reach 1?
+
+We can represent this as:
+
+[
 \frac{n}{2^k}=1
-\]
+]
 
 where **k** is the number of divisions.
 
-Solve for **k**:
+### Solve for k:
 
-\[
+[
 n = 2^k
-\]
+]
 
 Take log base 2 on both sides:
 
-\[
+[
 k = \log_2(n)
-\]
+]
 
-So:
+Therefore, the number of times binary search can divide the search space is:
 
-### Example: Divide 16 by 2
-16 → 8 (1)
-8 → 4 (2)
-4 → 2 (3)
-2 → 1 (4)
-  
+[
+\boxed{\log_2(n)}
+]
+
+---
+
+## Example: Divide 16 by 2
+
+```
+16 → 8  (1)
+8  → 4  (2)
+4  → 2  (3)
+2  → 1  (4)
+```
+
+Number of divisions:
+
+[
+\log_2(16)=4
+]
+
+So binary search takes **4 comparisons** in the worst case for 16 elements.
+
+---
+
+# Binary Search Implementation
+
 ```python
-
 def binary_search(arr, target):
     left = 0
     right = len(arr) - 1
@@ -735,7 +776,7 @@ def binary_search(arr, target):
     while left <= right:
         mid = (left + right) // 2
 
-        # Found target
+        # Target found
         if arr[mid] == target:
             return mid
 
@@ -749,10 +790,28 @@ def binary_search(arr, target):
 
     # Target not found
     return -1
-
-
-
 ```
+
+---
+
+## Complexity
+
+**Time Complexity:**
+
+[
+O(\log n)
+]
+
+Each comparison removes half of the remaining search space.
+
+**Space Complexity:**
+
+[
+O(1)
+]
+
+Only a few variables (`left`, `right`, `mid`) are used.
+
 
 
 
