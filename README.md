@@ -34,6 +34,9 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
 ## Operator Precedence
 ![Python Operators](https://user-images.githubusercontent.com/47276307/172329850-61fc0809-a4b0-416c-848b-1c502ecb4772.jpg)
 
+## Time Complexity
+<img width="1400" height="974" alt="image" src="https://github.com/user-attachments/assets/91c64903-5a05-435a-837c-bc0b20cc9549" />
+
 # Data Structures
 
 ## Lists
