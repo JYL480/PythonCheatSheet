@@ -721,30 +721,21 @@ We want to find out:
 
 We can represent this as:
 
-[
-\frac{n}{2^k}=1
-]
+n/2^k=1
 
 where **k** is the number of divisions.
 
 ### Solve for k:
 
-[
 n = 2^k
-]
 
 Take log base 2 on both sides:
 
-[
 k = \log_2(n)
-]
 
 Therefore, the number of times binary search can divide the search space is:
 
-[
-\boxed{\log_2(n)}
-]
-
+log_2(n)
 ---
 
 ## Example: Divide 16 by 2
@@ -758,9 +749,7 @@ Therefore, the number of times binary search can divide the search space is:
 
 Number of divisions:
 
-[
-\log_2(16)=4
-]
+log_2(16)=4
 
 So binary search takes **4 comparisons** in the worst case for 16 elements.
 
@@ -792,25 +781,6 @@ def binary_search(arr, target):
     return -1
 ```
 
----
-
-## Complexity
-
-**Time Complexity:**
-
-[
-O(\log n)
-]
-
-Each comparison removes half of the remaining search space.
-
-**Space Complexity:**
-
-[
-O(1)
-]
-
-Only a few variables (`left`, `right`, `mid`) are used.
 
 
 
