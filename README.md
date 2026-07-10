@@ -693,3 +693,67 @@ while left < right:
 ## Stack
 
 
+
+## Binary Search 
+### Every comparison will reduce the search space by approx half
+### Time complexity = logn why?
+We want to find out how many times I can divide the search space or N by 2. 
+You can see it like this:
+
+\[
+\frac{n}{2^k}=1
+\]
+
+where **k** is the number of divisions.
+
+Solve for **k**:
+
+\[
+n = 2^k
+\]
+
+Take log base 2 on both sides:
+
+\[
+k = \log_2(n)
+\]
+
+So:
+
+### Example: Divide 16 by 2
+16 → 8 (1)
+8 → 4 (2)
+4 → 2 (3)
+2 → 1 (4)
+  
+```python
+
+def binary_search(arr, target):
+    left = 0
+    right = len(arr) - 1
+
+    while left <= right:
+        mid = (left + right) // 2
+
+        # Found target
+        if arr[mid] == target:
+            return mid
+
+        # Target is in the right half
+        elif arr[mid] < target:
+            left = mid + 1
+
+        # Target is in the left half
+        else:
+            right = mid - 1
+
+    # Target not found
+    return -1
+
+
+
+```
+
+
+
+
