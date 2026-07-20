@@ -10,6 +10,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
 - [Basics](#basics)
 - [Data Structures](#data-structures)
   - [Lists](#lists)
+  - [Linked List](#Linked-list)
   - [Stack](#stack)
   - [Dictionary](#dictionary)
   - [Counter](#counter)
@@ -62,6 +63,159 @@ nums[-1]    # Last item
 nums[::-1]  # Reverse list
 nums[1:]    # Everything after index 1
 nums[:3]    # First three elements
+```
+
+## Linked List
+
+- Note that you are working with pointers yah. Most of time you are return the pointers to the answer.
+- Most of the time we are working with dummy and tail pointers as well!
+
+```python
+
+Node Structure
+
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+
+Traversal
+
+cur = head
+
+while cur:
+    print(cur.val)
+    cur = cur.next
+
+
+Dummy Node Pattern
+
+dummy = ListNode(0)
+dummy.next = head
+
+# modify list
+
+return dummy.next
+
+
+Tail Pointer Pattern
+
+dummy = ListNode(0)
+tail = dummy
+
+tail.next = new_node
+tail = tail.next
+
+return dummy.next
+
+
+Reverse Linked List
+
+prev = None
+cur = head
+
+while cur:
+    nxt = cur.next      # save
+    cur.next = prev     # reverse
+
+    prev = cur
+    cur = nxt
+
+return prev
+
+Memory:
+SAVE -> FLIP -> MOVE
+
+
+Fast & Slow Pointer
+
+slow = head
+fast = head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+Used for:
+- Middle node
+- Cycle detection
+- Palindrome linked list
+
+
+Merge Two Sorted Lists
+
+dummy = ListNode()
+tail = dummy
+
+while l1 and l2:
+    if l1.val < l2.val:
+        tail.next = l1
+        l1 = l1.next
+    else:
+        tail.next = l2
+        l2 = l2.next
+
+    tail = tail.next
+
+tail.next = l1 or l2
+
+return dummy.next
+
+
+Remove Node Pattern
+
+dummy = ListNode(0)
+dummy.next = head
+
+prev = dummy
+cur = head
+
+while cur:
+    if condition:
+        prev.next = cur.next
+    else:
+        prev = cur
+
+    cur = cur.next
+
+return dummy.next
+
+
+Common Mistakes
+
+Losing next pointer:
+
+Wrong:
+cur.next = prev
+cur = cur.next
+
+Correct:
+nxt = cur.next
+cur.next = prev
+cur = nxt
+
+
+Wrong return:
+
+Usually:
+return dummy.next
+
+Not:
+return dummy
+
+
+Forgetting tail movement:
+
+Wrong:
+tail.next = node
+
+Correct:
+tail.next = node
+tail = tail.next
+
+
+Problem -> Pattern
 ```
 
 ## Stack
