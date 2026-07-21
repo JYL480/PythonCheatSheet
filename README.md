@@ -95,6 +95,21 @@ fast = head            # Fast pointer
 dummy = ListNode(0)
 tail = dummy
 
+
+# What do you return?
+dummy = ListNode() points to a 0 or None at the start
+
+# Only after dummy.next is where your real linked list will start!!!
+dummy
+ |
+ v
+[0 | next] -> [1] -> [3] -> [5]
+               ^
+               |
+             tail
+# So we need to return with
+return dummy.next
+
 ```
 
 ## Stack
