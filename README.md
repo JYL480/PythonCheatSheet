@@ -88,78 +88,13 @@ nxt = None             # Save next node
 slow = head            # Slow pointer
 fast = head            # Fast pointer
 
-# Traversal
-cur = head
-while cur:
-    cur = cur.next
+# When you want to create a new listnode, linkedlist, Most of the time you will need to have 2 pointers
+# 1. To point to the head of the list node
+# 2. Another initially at the head but will constantly move with your logic
 
-# Dummy Node Pattern
-dummy = ListNode(0)
-dummy.next = head
-
-# modify list...
-
-return dummy.next
-
-# Tail Pointer Pattern
 dummy = ListNode(0)
 tail = dummy
 
-tail.next = node
-tail = tail.next
-
-return dummy.next
-
-# Reverse Linked List
-prev = None
-cur = head
-
-while cur:
-    nxt = cur.next
-    cur.next = prev
-    prev = cur
-    cur = nxt
-
-return prev
-
-# Find Middle (Fast & Slow)
-slow = head
-fast = head
-
-while fast and fast.next:
-    slow = slow.next
-    fast = fast.next.next
-
-return slow
-
-# Merge Two Sorted Lists
-dummy = ListNode()
-tail = dummy
-
-while l1 and l2:
-    if l1.val < l2.val:
-        tail.next = l1
-        l1 = l1.next
-    else:
-        tail.next = l2
-        l2 = l2.next
-    tail = tail.next
-
-tail.next = l1 or l2
-return dummy.next
-
-# Remove Current Node
-prev.next = cur.next
-
-# Common Patterns
-dummy + tail           # Build new list
-prev + cur + nxt       # Reverse / modify pointers
-slow + fast            # Middle / cycle detection
-
-# Common Returns
-return head
-return prev            # After reversing
-return dummy.next      # After using dummy node
 ```
 
 ## Stack
