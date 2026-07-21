@@ -71,65 +71,58 @@ nums[:3]    # First three elements
 - Most of the time we are working with dummy and tail pointers as well!
 
 ```python
+# Linked List
 
-Node Structure
-
+# Definition
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
         self.next = next
 
+# Common Pointers
+dummy = ListNode(0)    # Handles head changes
+tail = dummy           # Builds new list
+prev = None            # Previous node
+cur = head             # Current node
+nxt = None             # Save next node
+slow = head            # Slow pointer
+fast = head            # Fast pointer
 
-Traversal
-
+# Traversal
 cur = head
-
 while cur:
-    print(cur.val)
     cur = cur.next
 
-
-Dummy Node Pattern
-
+# Dummy Node Pattern
 dummy = ListNode(0)
 dummy.next = head
 
-# modify list
+# modify list...
 
 return dummy.next
 
-
-Tail Pointer Pattern
-
+# Tail Pointer Pattern
 dummy = ListNode(0)
 tail = dummy
 
-tail.next = new_node
+tail.next = node
 tail = tail.next
 
 return dummy.next
 
-
-Reverse Linked List
-
+# Reverse Linked List
 prev = None
 cur = head
 
 while cur:
-    nxt = cur.next      # save
-    cur.next = prev     # reverse
-
+    nxt = cur.next
+    cur.next = prev
     prev = cur
     cur = nxt
 
 return prev
 
-Memory:
-SAVE -> FLIP -> MOVE
-
-
-Fast & Slow Pointer
-
+# Find Middle (Fast & Slow)
 slow = head
 fast = head
 
@@ -137,14 +130,9 @@ while fast and fast.next:
     slow = slow.next
     fast = fast.next.next
 
-Used for:
-- Middle node
-- Cycle detection
-- Palindrome linked list
+return slow
 
-
-Merge Two Sorted Lists
-
+# Merge Two Sorted Lists
 dummy = ListNode()
 tail = dummy
 
@@ -155,67 +143,23 @@ while l1 and l2:
     else:
         tail.next = l2
         l2 = l2.next
-
     tail = tail.next
 
 tail.next = l1 or l2
-
 return dummy.next
 
+# Remove Current Node
+prev.next = cur.next
 
-Remove Node Pattern
+# Common Patterns
+dummy + tail           # Build new list
+prev + cur + nxt       # Reverse / modify pointers
+slow + fast            # Middle / cycle detection
 
-dummy = ListNode(0)
-dummy.next = head
-
-prev = dummy
-cur = head
-
-while cur:
-    if condition:
-        prev.next = cur.next
-    else:
-        prev = cur
-
-    cur = cur.next
-
-return dummy.next
-
-
-Common Mistakes
-
-Losing next pointer:
-
-Wrong:
-cur.next = prev
-cur = cur.next
-
-Correct:
-nxt = cur.next
-cur.next = prev
-cur = nxt
-
-
-Wrong return:
-
-Usually:
-return dummy.next
-
-Not:
-return dummy
-
-
-Forgetting tail movement:
-
-Wrong:
-tail.next = node
-
-Correct:
-tail.next = node
-tail = tail.next
-
-
-Problem -> Pattern
+# Common Returns
+return head
+return prev            # After reversing
+return dummy.next      # After using dummy node
 ```
 
 ## Stack
