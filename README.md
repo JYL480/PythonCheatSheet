@@ -829,6 +829,48 @@ def binary_search(arr, target):
     return -1
 ```
 
+## Fast and Slow Pointers
+Used for (some examples) :
+-  Detecting cycles in Linked List
+  - Inside the cycle, fast gains 1 node on slow every iteration (because it moves 2 while slow moves 1). Since the cycle has a finite number of nodes, that gap eventually becomes 0—they meet.
+  - Intuition: A faster runner cannot keep missing a slower runner forever on a closed loop
+    
+- Middle point in a list
+  - When fast has traveled the entire list, slow has traveled only half as far, so it ends up at the middle.
+  - Intuition: If one pointer moves twice as fast, then when it finishes the race, the other is halfway through.
+
+This works because we have 2 pointers that are travelling at different speed.  
+
+```python
+# For mid point
+
+slow = head
+fast = head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+# slow is now at the middle
+return slow
+
+# For detecting a cycle
+
+slow = head
+fast = head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+    if slow == fast:
+        return True
+
+return False
+
+```
+
+
 
 
 
