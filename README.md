@@ -889,6 +889,8 @@ def find_upper_middle(head):
 ### Option 2: Lower / First Middle (Essential for Splitting Lists)
 Crucial for **Merge Sort** or checking **Palindromes**, because `slow` stops right at the end of the *first* half, making it easy to sever the link (`slow.next = None`).
 
+- For Reorder Linked List question, you will use this method, as we want the lower half split nicely. 
+
 ```python
 def find_lower_middle(head):
     if not head:
