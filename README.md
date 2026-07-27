@@ -838,6 +838,10 @@ Used for (some examples) :
 - Middle point in a list
     - When fast has traveled the entire list, slow has traveled only half as far, so it ends up at the middle.
     - Intuition: If one pointer moves twice as fast, then when it finishes the race, the other is halfway through.
+ 
+- Nth position from the end
+    - This is possible when using slow and fast pointer, if slow and fast are spaced by nth index, when the fast reaches the end first, we know slow is at nth from the end position
+    - With this the space complexity = O(1)
 
 This works because we have 2 pointers that are travelling at different speed.  
 
@@ -908,6 +912,20 @@ def find_lower_middle(head):
     # [1, 2, 3, 4]    -> returns 2 (1st middle)
 ```
 
+## 2. When Do You Use a Dummy Node?
+
+A **Dummy Node** (or sentinel node) is a placeholder node initialized before the actual `head` of the linked list:
+
+```python
+dummy = ListNode(0, head)
+```
+
+### The Golden Rule
+> **Use a Dummy Node whenever the head of the linked list might change, or when you need access to the node *before* a target position (`i - 1`).**
+
+It standardizes operations so the `head` node is treated identically to any middle node, completely eliminating tricky `if not head:` or `if curr == head:` edge cases
+
+- So sometimes we want the prev node, the dummy start from 0 before the start of the actual linked list. So it is -1 step away. 
 
 
 
