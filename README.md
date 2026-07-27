@@ -854,11 +854,6 @@ while fast and fast.next:
 # slow is now at the middle
 return slow
 
-# For detecting a cycle
-
-slow = head
-fast = head
-
 while fast and fast.next:
     slow = slow.next
     fast = fast.next.next
@@ -868,6 +863,47 @@ while fast and fast.next:
 
 return False
 
+```
+
+## 1. Finding the Middle of a Linked List
+
+When finding the middle of a linked list with an **even number of nodes** (e.g., `[1, 2, 3, 4]`), there are two middle nodes (`2` and `3`). How you initialize `fast` determines which middle node `slow` stops on.
+
+### Option 1: Upper / Second Middle (Default)
+Useful when you just need the mid-point or want the second half to be equal/longer.
+
+```python
+def find_upper_middle(head):
+    slow = head
+    fast = head
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow
+    # [1, 2, 3, 4, 5] -> returns 3
+    # [1, 2, 3, 4]    -> returns 3 (2nd middle)
+```
+
+### Option 2: Lower / First Middle (Essential for Splitting Lists)
+Crucial for **Merge Sort** or checking **Palindromes**, because `slow` stops right at the end of the *first* half, making it easy to sever the link (`slow.next = None`).
+
+```python
+def find_lower_middle(head):
+    if not head:
+        return None
+
+    slow = head
+    fast = head.next  # Note: fast starts 1 step ahead!
+
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+
+    return slow
+    # [1, 2, 3, 4, 5] -> returns 3
+    # [1, 2, 3, 4]    -> returns 2 (1st middle)
 ```
 
 
