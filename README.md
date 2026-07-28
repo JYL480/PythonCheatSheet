@@ -930,6 +930,7 @@ It standardizes operations so the `head` node is treated identically to any midd
 
 
 # 🧠 Intuition
+
 ## Monotonic stack
 - Will use this when the question asks for "next greater element", "next smaller element", looking for something that is always increasing / decreasing. 
 
@@ -937,21 +938,43 @@ Use a **monotonic stack** when the problem asks you to find the **next** or **pr
 
 ---
 
-## 📌 Common Patterns
+### 📌 Common Patterns
 
-### Next Element
+#### Next Element
 - Next Greater Element
 - Next Smaller Element
 - Next Warmer Day (Daily Temperatures)
 - Next Lower Value
 
-### Previous Element
+#### Previous Element
 - Previous Greater Element
 - Previous Smaller Element
 
-### Boundary Problems
+#### Boundary Problems
 - Largest Rectangle in Histogram
 - Trapping Rain Water
 - Any problem that asks how far an element can extend to the left/right before encountering a larger or smaller value
 
 ---
+
+## Binary Search
+
+Use **Binary Search** when:
+
+- The input is **sorted**, or
+- The problem asks for an **\(O(\log n)\)** solution, or
+- You need to find the **minimum/maximum feasible value** that satisfies a condition.
+
+---
+
+### 📌 Common Patterns
+
+#### 1. Search in a Sorted Array
+Find a target in an already sorted array.
+
+Examples:
+- Binary Search
+- Search Insert Position
+- Search in Rotated Sorted Array
+
+
