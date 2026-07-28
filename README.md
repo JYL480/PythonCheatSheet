@@ -26,6 +26,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
 - [Best Practices](#best-practices)
 - [Tips & Gotchas](#tips--gotchas)
 - [LC Patterns](#LC-Patterns)
+- [Intuition](#intuition)
 
 # Basics
 
@@ -928,7 +929,19 @@ It standardizes operations so the `head` node is treated identically to any midd
 - So sometimes we want the prev node, the dummy start from 0 before the start of the actual linked list. So it is -1 step away. 
 
 
+# Intuition
 
+## Monotonic stack
+- Will use this when the question asks for "next greater element", "next smaller element", looking for something that is always increasing / decreasing. 
 
+"Next Greater / Next Warmer Element"
+
+"Next Smaller / Next Lower Element"
+
+"Previous Greater / Previous Smaller Element"
+
+Finding boundaries or ranges bounded by height/values (e.g., Histogram, Trapping Rain Water).
+
+Key Rule: The stack maintains elements in a specific order (strictly increasing or decreasing). When an incoming element violates that order, it acts as the "trigger" to pop elements off the stack—meaning those popped elements have just found their answer!
 
 
