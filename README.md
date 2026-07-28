@@ -929,7 +929,7 @@ It standardizes operations so the `head` node is treated identically to any midd
 - So sometimes we want the prev node, the dummy start from 0 before the start of the actual linked list. So it is -1 step away. 
 
 
-#🧠 Intuition
+# 🧠 Intuition
 ## Monotonic stack
 - Will use this when the question asks for "next greater element", "next smaller element", looking for something that is always increasing / decreasing. 
 
