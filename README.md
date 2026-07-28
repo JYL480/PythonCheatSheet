@@ -929,19 +929,29 @@ It standardizes operations so the `head` node is treated identically to any midd
 - So sometimes we want the prev node, the dummy start from 0 before the start of the actual linked list. So it is -1 step away. 
 
 
-# Intuition
-
+#🧠 Intuition
 ## Monotonic stack
 - Will use this when the question asks for "next greater element", "next smaller element", looking for something that is always increasing / decreasing. 
 
-"Next Greater / Next Warmer Element"
+Use a **monotonic stack** when the problem asks you to find the **next** or **previous** element that satisfies a condition, or when you need to determine the **boundaries/range** over which an element is valid.
 
-"Next Smaller / Next Lower Element"
+---
 
-"Previous Greater / Previous Smaller Element"
+## 📌 Common Patterns
 
-Finding boundaries or ranges bounded by height/values (e.g., Histogram, Trapping Rain Water).
+### Next Element
+- Next Greater Element
+- Next Smaller Element
+- Next Warmer Day (Daily Temperatures)
+- Next Lower Value
 
-Key Rule: The stack maintains elements in a specific order (strictly increasing or decreasing). When an incoming element violates that order, it acts as the "trigger" to pop elements off the stack—meaning those popped elements have just found their answer!
+### Previous Element
+- Previous Greater Element
+- Previous Smaller Element
 
+### Boundary Problems
+- Largest Rectangle in Histogram
+- Trapping Rain Water
+- Any problem that asks how far an element can extend to the left/right before encountering a larger or smaller value
 
+---
