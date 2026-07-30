@@ -113,6 +113,76 @@ return dummy.next
 
 ```
 
+### Difference between Shallow Copy and Deep Copy
+
+- Shallow Copy is that we copy from the OG linked list, such that a pointer points to the OG list
+- Deep Copy is that we create an entirely new Node()/ListNode(). And that our new pointer that we created does not point to the OG linked list we are trying to copy.
+
+```python
+# ==========================================
+# 1. SHALLOW COPY (Reusing existing nodes)
+# ==========================================
+# We create a new pointer structure, but reuse original nodes.
+def shallow_copy(head: ListNode) -> ListNode:
+    dummy = ListNode(0)
+    tail = dummy
+    cur = head
+    
+    while cur:
+        # Re-link the existing node directly
+        tail.next = cur  
+        tail = tail.next
+        cur = cur.next
+        
+    return dummy.next
+
+# ==========================================
+# 2. DEEP COPY (Creating brand-new nodes)
+# ==========================================
+# We instantiate new ListNode objects for every element.
+def deep_copy(head: ListNode) -> ListNode:
+    dummy = ListNode(0)
+    tail = dummy
+    cur = head
+    
+    while cur:
+        # Allocate a COMPLETELY NEW node in memory
+        tail.next = ListNode(cur.val)  
+        tail = tail.next
+        cur = cur.next
+        
+    return dummy.next
+
+# ==========================================
+# 3. DEEP COPY WITH RANDOM POINTER (LeetCode 138)
+# ==========================================
+# When nodes have arbitrary 'random' pointers, use a Hash Map 
+# to map: Original Node -> Cloned Node
+def copyRandomList(head: 'Node') -> 'Node':
+    if not head:
+        return None
+        
+    # HashMap: old_node -> new_node
+    old_to_new = {}
+    
+    # Pass 1: Create all new nodes (without linking pointers yet)
+    cur = head
+    while cur:
+        old_to_new[cur] = ListNode(cur.val)
+        cur = cur.next
+        
+    # Pass 2: Connect next and random pointers using the map
+    cur = head
+    while cur:
+        old_to_new[cur].next = old_to_new.get(cur.next)
+        old_to_new[cur].random = old_to_new.get(cur.random)
+        cur = cur.next
+        
+    return old_to_new[head]
+
+```
+
+
 ## Stack
 Basically List with pop and append LOL
 ```python
