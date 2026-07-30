@@ -119,6 +119,10 @@ return dummy.next
 - Deep Copy is that we create an entirely new Node()/ListNode(). And that our new pointer that we created does not point to the OG linked list we are trying to copy.
 
 ```python
+
+# NOTE that we have to move tail and cur together with  tail = tail.next  / cur = cur.next. For both shallow and deep copy.
+# The difference is whether we are still pointing to the  OG node.
+
 # ==========================================
 # 1. SHALLOW COPY (Reusing existing nodes)
 # ==========================================
