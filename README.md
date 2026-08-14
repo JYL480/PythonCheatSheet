@@ -333,6 +333,15 @@ largest = -heapq.heappop(nums)  # Get largest: O(log n)
 k_largest = heapq.nlargest(k, nums)    # O(n * log k)
 k_smallest = heapq.nsmallest(k, nums)  # O(n * log k)
 
+# Try not to use the above during interviews, code out the logic for N largest
+min_heap = []
+
+for num in nums:
+  heapq.heappush(min_heap, num)
+  if len(min_heap) > k:
+    heapq.heappop(min_heap)
+return min_heap
+
 # Custom Priority Queue
 heap = []
 heapq.heappush(heap, (priority, item))  # Sort by priority
