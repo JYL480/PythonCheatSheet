@@ -23,6 +23,7 @@ A Cheat Sheet 📜 to **revise** Python syntax in **less time**. Particularly us
   - [Dict Sorting](#dictsorting)
 - [Built-in Functions](#built-in-functions)
 - [Advanced Topics](#advanced-topics)
+- [Searching](#searching)
 - [Best Practices](#best-practices)
 - [Tips & Gotchas](#tips--gotchas)
 - [LC Patterns](#LC-Patterns)
@@ -692,6 +693,17 @@ int(10 / 3)   # 3
 # =========================
 # //   → floor division (towards -infinity)
 # int() → truncation (towards 0) or just remove decimal places
+
+```
+
+# Searching
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/0778325c-f44a-4dca-a248-cde687e4de26" />
+
+Note the 2 differences between DFS and BFS
+
+```python
+
 
 ```
 
