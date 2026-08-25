@@ -288,12 +288,15 @@ c.subtract("ole")     # Subtract counts from iterable (can go negative)
 Time Complexities:
 ![Deque Operations](https://user-images.githubusercontent.com/47276307/172330115-78500420-3276-4e45-8ce3-fd668b7eb14e.jpg)
 
+
 Pronounced as DECK, Double Ended Queue
 ```python
 from collections import deque
 
 # Can act as both Stack and Queue with LIFO and FIFO. It can pop, add to both front and end of the thingy!!! (THE USE)
 # Perfect for BFS - O(1) operations on both ends
+
+d = deque([root])    # For BFS in binary tree, we have to initialise like this
 d = deque()
 d.append(1)          # Add right
 d.appendleft(2)      # Add left
