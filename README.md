@@ -285,7 +285,8 @@ c.subtract("ole")     # Subtract counts from iterable (can go negative)
 ```
 
 ## Deque
-Time Complexities:
+### Time Complexities:
+
 ![Deque Operations](https://user-images.githubusercontent.com/47276307/172330115-78500420-3276-4e45-8ce3-fd668b7eb14e.jpg)
 
 
