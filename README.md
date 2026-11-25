@@ -411,6 +411,9 @@ s = ""
 s += "a"
 print(s)  # Output: "a"
 
+# Comparing characters
+"a" < "b" # True , you can do this yah comparison of char
+
 # ASCII Conversion
 ord('a')             # Char to ASCII (97)
 chr(97)              # ASCII to char ('a')
