@@ -65,6 +65,13 @@ nums[-1]    # Last item
 nums[::-1]  # Reverse list
 nums[1:]    # Everything after index 1
 nums[:3]    # First three elements
+
+# Check in list
+i = 20
+q = 1000
+print(i in nums) # True
+print(i not in nums) # True 
+
 ```
 
 ## Linked List
